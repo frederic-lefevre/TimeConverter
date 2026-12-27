@@ -33,8 +33,6 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
-import java.util.Set;
-import java.util.Vector;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -77,16 +75,9 @@ class TimeUtilsTest {
 	@Test
 	void testZones() {
 
-		Vector<ZoneId> zones = TimeUtils.getZoneIds();
-		Set<String> zonesAsSet = ZoneId.getAvailableZoneIds();
-
-		assertThat(zonesAsSet)
-			.isNotNull()
-			.hasSameSizeAs(zones)
-			.allSatisfy(z -> zones.contains(ZoneId.of(z)));
-		
-		assertThat(zones).isNotNull()
-			.allSatisfy(zone -> zonesAsSet.contains(zone.getId()));
+		assertThat(TimeUtils.getZoneIds())
+			.extracting(ZoneId::getId)
+			.containsExactlyInAnyOrderElementsOf(ZoneId.getAvailableZoneIds());
 	}
 
 	@Test
